@@ -88,6 +88,8 @@ keep age subsite female stage obs_fail_period fail* run*
 tempfile cut_down_data
 save `cut_down_data', replace
 
+**THIS IS A LONG LOOP AND NEED TO BE RUN ALL TOGETHER
+**250 BOOTSTRAP SAMPLES HERE*
 forvalues b=1/250 {
 	quietly {
 		
@@ -149,7 +151,9 @@ forvalues b=1/250 {
 		estimates store period_mod
 			
 		
-			
+		**SCATTER THE BOOTSTRAP PREDICTIONS AGAINST ORIGINAL MODEL PREDICTIONS
+		**INSTABILITY PLOTS
+		**SOME PRESERVE/RESTORES USED TO OVERCOME STATA MEMORY LIMITS*
 		use `cut_down_data', clear
 
 		estimates restore orig_mod
